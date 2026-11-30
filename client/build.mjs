@@ -39,7 +39,7 @@ for (const name of ["main.js", "main.css"]) {
   hashed[name] = hashedName;
 }
 
-for (const f of ["index.html", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png", "og-image.png", "about.html"]) {
+for (const f of ["index.html", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png", "og-image.png", "about.html", "compare.html"]) {
   const src = join(root, "client", "public", f);
   if (f === "index.html") {
     cpSync(join(root, "client", "index.html"), join(dist, "index.html"));
@@ -55,4 +55,13 @@ for (const [name, hashedName] of Object.entries(hashed)) {
   html = html.replace(`"/${name}"`, `"/${hashedName}"`);
 }
 writeFileSync(htmlPath, html);
+
+// Static pages (about.html, compare.html) also link /main.css — point them
+// at the hashed stylesheet too, or they load unstyled (main.css is renamed).
+for (const page of ["about.html", "compare.html"]) {
+  const pagePath = join(dist, page);
+  if (!existsSync(pagePath) || !hashed["main.css"]) continue;
+  const pageHtml = readFileSync(pagePath, "utf-8").replace(`"/main.css"`, `"/${hashed["main.css"]}"`);
+  writeFileSync(pagePath, pageHtml);
+}
 console.log("Client built to", dist, "bundles:", JSON.stringify(hashed));

@@ -18,6 +18,8 @@ const MIME: Record<string, string> = {
   ".json": "application/json",
   ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".jpeg": "image/jpeg",
   ".ico": "image/x-icon",
   ".webmanifest": "application/manifest+json",
   ".xml": "application/xml; charset=utf-8",
@@ -96,7 +98,15 @@ const server = Bun.serve({
         `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
         `  <url>\n` +
         `    <loc>https://life-reset-lm2x.onrender.com/</loc>\n` +
-        `    <lastmod>2026-11-21</lastmod>\n` +
+        `    <lastmod>2026-11-30</lastmod>\n` +
+        `  </url>\n` +
+        `  <url>\n` +
+        `    <loc>https://life-reset-lm2x.onrender.com/about</loc>\n` +
+        `    <lastmod>2026-11-30</lastmod>\n` +
+        `  </url>\n` +
+        `  <url>\n` +
+        `    <loc>https://life-reset-lm2x.onrender.com/life-reset-vs-shared-calendar</loc>\n` +
+        `    <lastmod>2026-11-30</lastmod>\n` +
         `  </url>\n` +
         `</urlset>\n`;
       return new Response(xml, {
@@ -121,12 +131,14 @@ const server = Bun.serve({
       }
     }
 
-    // Static client. "/" serves the app shell and "/about" serves the About
-    // page; anything else must be a real file in dist, or it is a genuine 404
+    // Static client. "/" serves the app shell, "/about" serves the About
+    // page and "/life-reset-vs-shared-calendar" serves the comparison page;
+    // anything else must be a real file in dist, or it is a genuine 404
     // (no SPA fallback — unknown paths must not return the shell).
     let filePath: string;
     if (url.pathname === "/") filePath = "/index.html";
     else if (url.pathname === "/about") filePath = "/about.html";
+    else if (url.pathname === "/life-reset-vs-shared-calendar") filePath = "/compare.html";
     else filePath = url.pathname;
     const resolved = join(DIST, filePath);
     if (resolved !== DIST && !resolved.startsWith(DIST + "/")) {
@@ -141,7 +153,7 @@ const server = Bun.serve({
     // Without this, phones with the app saved to the home screen keep
     // serving the old bundle after a deploy.
     const cacheControl =
-      filePath === "/index.html" || filePath === "/about.html"
+      filePath === "/index.html" || filePath === "/about.html" || filePath === "/compare.html"
         ? "no-cache"
         : /^\/main\.[0-9a-f]{8}\.(js|css)$/.test(filePath)
           ? "public, max-age=31536000, immutable"

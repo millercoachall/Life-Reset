@@ -473,9 +473,32 @@ small, .muted { color: var(--muted); font-size: 13px; }
 .feature-card { background: var(--white); border: 1px solid #f0e9d8; border-radius: var(--radius); padding: 16px 18px; box-shadow: var(--shadow); }
 .feature-card h3 { margin-bottom: 2px; font-size: 16px; }
 .feature-card p { margin: 0; font-size: 14px; color: var(--muted); }
+/* Hero features — the three that do the work, larger and first. */
+.features-hero { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; text-align: left; margin-bottom: 16px; }
+.feature-card.featured { border-color: var(--coral); border-width: 1.5px; background: linear-gradient(180deg, #fffdf8 0%, #fdf3ec 100%); }
+.features-rest-label { font-weight: 700; color: var(--forest-dark); margin: 0 0 8px; font-size: 15px; }
+.features-rest { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px 12px; text-align: left; }
+.features-rest li { background: var(--white); border: 1px solid #f0e9d8; border-radius: var(--radius); padding: 10px 14px; font-size: 14px; color: var(--muted); }
+.features-rest li strong { color: var(--forest-dark); }
 .landing-pricing .price-card { max-width: 440px; margin: 0 auto 16px; text-align: center; }
 .landing-pricing .redeem-steps { text-align: left; max-width: 440px; margin: 8px auto 16px; }
 .landing-pricing h3 { text-align: center; }
+.price-anchor { max-width: 440px; margin: 0 auto 16px; font-size: 14px; color: var(--muted); text-align: center; }
+.price-anchor strong { color: var(--forest-dark); }
+.upkeep-note { max-width: 440px; margin: 0 auto; font-size: 14px; color: var(--muted); text-align: center; }
+/* Founder block — photo, story, profile link. */
+.founder .founder-photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--white); box-shadow: var(--shadow); margin-bottom: 10px; }
+.founder > .muted { max-width: 460px; margin: 0 auto 10px; }
+.founder a { color: var(--forest); font-weight: 700; }
+/* FAQ — always-visible answers, crawler-friendly. */
+.landing-faq { text-align: left; }
+.landing-faq h2 { text-align: center; }
+.landing-faq .eyebrow { display: block; text-align: center; }
+.faq-list { max-width: 520px; margin: 0 auto; }
+.faq-list details { background: var(--white); border: 1px solid #f0e9d8; border-radius: var(--radius); padding: 12px 16px; margin-bottom: 8px; box-shadow: var(--shadow); }
+.faq-list summary { font-weight: 800; color: var(--forest-dark); cursor: pointer; font-family: "Nunito", "Inter", sans-serif; font-size: 15px; }
+.faq-list details p { margin: 8px 0 0; font-size: 14px; color: var(--muted); }
+.faq-list details a { color: var(--forest); font-weight: 700; }
 
 /* Site footer — Home / About / contact / builder credit. */
 .site-footer {
@@ -500,8 +523,21 @@ small, .muted { color: var(--muted); font-size: 13px; }
   .card { padding: 20px 18px; }
   .quick-actions { grid-template-columns: 1fr; }
   .features-grid { grid-template-columns: 1fr; }
+  .features-hero { grid-template-columns: 1fr; }
+  .features-rest { grid-template-columns: 1fr; }
   .quick-action { flex-direction: row; text-align: left; gap: 12px; padding: 16px; }
   .quick-action-ico { margin-bottom: 0; flex-shrink: 0; }
   .quick-action-arrow { margin-left: auto; margin-top: 0; }
   .welcome-card { padding: 28px 22px; }
+}
+
+/* Narrow phones (~375px) — full-width CTAs, tighter landing padding. */
+@media (max-width: 560px) {
+  .auth-wrap { padding: 16px; }
+  .hero-cta { flex-direction: column; align-items: stretch; }
+  .hero-cta .btn { width: 100%; }
+  .auth-hero h1 { font-size: 26px; }
+  .hero-visual { padding: 14px; }
+  .hero-task-meta { font-size: 11px; }
+  .founder .founder-photo { width: 72px; height: 72px; }
 }
