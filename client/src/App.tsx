@@ -364,6 +364,27 @@ function AuthScreen() {
             it updated for you.
           </p>
         </section>
+        <section className="landing-section testimonials" id="testimonials" aria-labelledby="testimonials-heading">
+          <span className="eyebrow">What families say</span>
+          <h2 id="testimonials-heading">Real families, real calm.</h2>
+          <div className="testimonial-grid">
+            <figure className="testimonial-card">
+              <blockquote>
+                “I was able to get my family organized and assign tasks to the kids to
+                accomplish throughout the week! Love the convenience of organizing!”
+              </blockquote>
+              <figcaption>— A Life Reset family</figcaption>
+            </figure>
+            <figure className="testimonial-card">
+              <blockquote>
+                “The brain dump is EXACTLY WHAT I need. My husband always says to write it
+                down, you randomly have thoughts come out, brain dump organized the chaos in
+                my mind to be manageable!”
+              </blockquote>
+              <figcaption>— A Life Reset family</figcaption>
+            </figure>
+          </div>
+        </section>
         <section className="landing-section founder" aria-labelledby="founder-heading">
           <img
             className="founder-photo"

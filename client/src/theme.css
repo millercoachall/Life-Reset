@@ -490,6 +490,11 @@ small, .muted { color: var(--muted); font-size: 13px; }
 .founder .founder-photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; border: 3px solid var(--white); box-shadow: var(--shadow); margin-bottom: 10px; }
 .founder > .muted { max-width: 460px; margin: 0 auto 10px; }
 .founder a { color: var(--forest); font-weight: 700; }
+/* Testimonials — real family quotes, between pricing and founder. */
+.testimonial-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; max-width: 720px; margin: 0 auto; text-align: left; }
+.testimonial-card { background: var(--white); border: 1px solid #f0e9d8; border-radius: var(--radius); padding: 16px 18px; margin: 0; box-shadow: var(--shadow); }
+.testimonial-card blockquote { margin: 0 0 10px; font-size: 15px; line-height: 1.5; }
+.testimonial-card figcaption { font-size: 13px; font-weight: 700; color: var(--forest); }
 /* FAQ — always-visible answers, crawler-friendly. */
 .landing-faq { text-align: left; }
 .landing-faq h2 { text-align: center; }
@@ -525,6 +530,7 @@ small, .muted { color: var(--muted); font-size: 13px; }
   .features-grid { grid-template-columns: 1fr; }
   .features-hero { grid-template-columns: 1fr; }
   .features-rest { grid-template-columns: 1fr; }
+  .testimonial-grid { grid-template-columns: 1fr; }
   .quick-action { flex-direction: row; text-align: left; gap: 12px; padding: 16px; }
   .quick-action-ico { margin-bottom: 0; flex-shrink: 0; }
   .quick-action-arrow { margin-left: auto; margin-top: 0; }
