@@ -64,6 +64,7 @@ const NAV: { view: View; label: string; icon: IconName; section?: string }[] = [
 const MOBILE_NAV: View[] = ["today", "braindump", "rescue", "week", "packages", "help"];
 
 const SUPPORT_EMAIL = "millercoachall@gmail.com";
+const SQUARE_BUY_URL = "https://square.link/u/OKktlhxo";
 
 function useAppState() {
   return useQuery({
@@ -166,9 +167,9 @@ function AuthScreen() {
   }
 
   return (
-    <div className="auth-wrap">
+    <main className="auth-wrap">
       <div className="auth-col">
-        <div className="auth-hero">
+        <header className="auth-hero">
           <div className="logo-mark">
             <LogoMark size={56} />
           </div>
@@ -177,6 +178,17 @@ function AuthScreen() {
           <p className="hero-def">
             Life Reset is a household organizer that turns the chaos in your head into one calm,
             shared plan.
+          </p>
+          <div className="hero-cta">
+            <a className="btn" href={SQUARE_BUY_URL} target="_blank" rel="noreferrer">
+              Get Life Reset — $249
+            </a>
+            <a className="btn btn-secondary" href="#signin">
+              Already have an account? Sign in
+            </a>
+          </div>
+          <p className="hero-price-note">
+            One price, $249 once — everything unlocked. No subscription.
           </p>
           <div className="hero-visual" aria-label="Example: a sorted Today plan in Life Reset">
             <div className="hero-visual-head">
@@ -243,25 +255,94 @@ function AuthScreen() {
               and the next step is always obvious.
             </p>
           </div>
-          <div className="hero-testimonials">
-            <figure className="hero-quote">
-              <blockquote>
-                “This app has helped me better organize myself, and it’s let me task out the
-                kids and my husband to help — we’re accomplishing more daily!”
-              </blockquote>
-              <figcaption>— Brittany Miller, creator of Life Reset</figcaption>
-            </figure>
-            <figure className="hero-quote">
-              <blockquote>
-                “The Brain Dump has helped me tremendously. I’m always thinking and have so
-                much in my head, but it organizes my thoughts, keeps things straight, and
-                helps me accomplish more in the day without thinking about things all day!”
-              </blockquote>
-              <figcaption>— Nicole Weil</figcaption>
-            </figure>
+        </header>
+        <section className="landing-section" aria-labelledby="features-heading">
+          <span className="eyebrow">Everything in one place</span>
+          <h2 id="features-heading">Your whole week, in one calm plan.</h2>
+          <p className="muted">
+            Built for busy families and households — one shared plan for everyone keeping home
+            running.
+          </p>
+          <div className="features-grid">
+            <div className="feature-card">
+              <h3>Today</h3>
+              <p>What needs doing today, in order — what&apos;s due, what&apos;s next.</p>
+            </div>
+            <div className="feature-card">
+              <h3>Brain Dump</h3>
+              <p>
+                Get everything out of your head. No sorting, no organizing yet — just dump it
+                here.
+              </p>
+            </div>
+            <div className="feature-card">
+              <h3>Life Rescue</h3>
+              <p>
+                The day went sideways. Tell us how much time and energy you&apos;ve got, and
+                we&apos;ll make a short plan — with a clear first step.
+              </p>
+            </div>
+            <div className="feature-card">
+              <h3>My Week</h3>
+              <p>What&apos;s due this week, day by day.</p>
+            </div>
+            <div className="feature-card">
+              <h3>My Home</h3>
+              <p>Cleaning, groceries, household maintenance, routines, and home projects.</p>
+            </div>
+            <div className="feature-card">
+              <h3>My Money</h3>
+              <p>
+                Bills, due dates, and expense planning. No bank connection — just a clear list.
+              </p>
+            </div>
+            <div className="feature-card">
+              <h3>My Family</h3>
+              <p>
+                Family tasks, schedules, school items, appointments, and shared
+                responsibilities.
+              </p>
+            </div>
+            <div className="feature-card">
+              <h3>Myself</h3>
+              <p>Personal goals, rest, routines, and self-care. You count too.</p>
+            </div>
           </div>
-        </div>
-        <div className="card auth-card">
+        </section>
+        <section className="landing-section landing-pricing" aria-labelledby="pricing-heading">
+          <span className="eyebrow">One price</span>
+          <h2 id="pricing-heading">Everything unlocked. $249, once.</h2>
+          <p className="muted">
+            No subscription. No monthly bill. Pay once and the whole app is yours.
+          </p>
+          <div className="price-card featured">
+            <h3>Life Reset</h3>
+            <div className="price">$249</div>
+            <p className="muted">one-time</p>
+            <p>Everything unlocked. One price, one time.</p>
+            <ul>
+              <li>Full Life Reset app — every section unlocked</li>
+              <li>Brain Dump + smart sorting</li>
+              <li>Life Rescue and both resets</li>
+              <li>My Week, Home, Money, Family, Myself, Pending</li>
+              <li>In-app help and setup guides</li>
+            </ul>
+            <a className="btn" href={SQUARE_BUY_URL} target="_blank" rel="noreferrer">
+              Get Life Reset — $249
+            </a>
+          </div>
+          <h3>How it works</h3>
+          <ol className="redeem-steps">
+            <li>Pay $249 once on Square — no subscription.</li>
+            <li>Your unlock code arrives by email.</li>
+            <li>Create your household, enter the code — everything unlocks instantly.</li>
+          </ol>
+          <p className="assurance-row">
+            No call, no appointment, no waiting on anyone. Questions about your code? Email{" "}
+            <a href={`mailto:${SUPPORT_EMAIL}`}>{SUPPORT_EMAIL}</a>.
+          </p>
+        </section>
+        <div className="card auth-card" id="signin">
         <div className="tabs">
           <button className={tab === "signin" ? "active" : ""} onClick={() => setTab("signin")}>
             Sign in
@@ -334,7 +415,7 @@ function AuthScreen() {
               </button>
             </div>
             <p className="muted" style={{ marginTop: 12, textAlign: "center" }}>
-              Free forever — no card, no trial. Paid plans are optional later.
+              Joining is free — your household admin handles the plan.
             </p>
           </form>
         )}
@@ -374,7 +455,8 @@ function AuthScreen() {
               </button>
             </div>
             <p className="muted" style={{ marginTop: 12, textAlign: "center" }}>
-              Free forever — no card, no trial. Paid plans are optional later.
+              Start free — try Today and Brain Dump first. Unlock everything for $249 once;
+              your code arrives by email after checkout.
             </p>
           </form>
         )}
@@ -415,7 +497,7 @@ function AuthScreen() {
         </div>
         <SiteFooter />
       </div>
-    </div>
+    </main>
   );
 }
 
