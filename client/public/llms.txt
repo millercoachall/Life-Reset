@@ -1,0 +1,27 @@
+# Life Reset
+
+> Life Reset is a life-organization app for busy families and households. It turns everything in your head into one calm, shared weekly plan.
+
+## What it is
+
+- A web app for households: capture everything with Brain Dump, sort it into one shared plan (Today, My Week), and reset the day when plans go sideways (Life Rescue).
+- Sections: Today, Brain Dump, Life Rescue, My Week, My Home, My Money, My Family, Myself.
+- Self-serve: no calls or appointments. Your lists and plans are yours.
+- Free to start with Today and Brain Dump. Everything unlocked for $249 once — no subscription.
+
+## Price
+
+- $249 one-time, everything unlocked. No subscription, no monthly bill.
+- Buy: https://square.link/u/OKktlhxo
+- After paying on Square, your unlock code arrives by email. Create your household, enter the code, and everything unlocks.
+
+## Support
+
+- In-app Help. For unlock-code problems: millercoachall@gmail.com
+- Website: https://life-reset-lm2x.onrender.com/
+- About: https://life-reset-lm2x.onrender.com/about
+- Comparison with a shared calendar: https://life-reset-lm2x.onrender.com/life-reset-vs-shared-calendar
+
+## What Life Reset is not
+
+- Not a calendar app and not a course. It is a weekly planning system for households.

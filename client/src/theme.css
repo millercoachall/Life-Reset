@@ -541,3 +541,14 @@ small, .muted { color: var(--muted); font-size: 13px; }
   .hero-task-meta { font-size: 11px; }
   .founder .founder-photo { width: 72px; height: 72px; }
 }
+
+/* Top navigation on the long landing page (signed-out). */
+.landing-nav { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; padding: 6px 0 2px; }
+.landing-nav a { color: var(--forest); font-weight: 700; font-size: 15px; text-decoration: none; }
+.landing-nav a:hover { text-decoration: underline; }
+/* Hero: the buy button is the only button; sign-in is a quiet text link. */
+.hero-cta .btn-primary { font-size: 18px; padding: 18px 34px; }
+.hero-signin { text-align: center; margin: 0 0 18px; font-size: 15px; }
+.hero-signin a { color: var(--forest); font-weight: 700; }
+.not-for { font-size: 14px; }
+.not-for strong { color: var(--forest-dark); }

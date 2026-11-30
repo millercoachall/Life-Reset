@@ -39,13 +39,23 @@ for (const name of ["main.js", "main.css"]) {
   hashed[name] = hashedName;
 }
 
-for (const f of ["index.html", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png", "og-image.png", "about.html", "compare.html"]) {
+for (const f of ["index.html", "manifest.json", "icon.svg", "icon-192.png", "icon-512.png", "og-image.png", "about.html", "compare.html", "llms.txt"]) {
   const src = join(root, "client", "public", f);
   if (f === "index.html") {
     cpSync(join(root, "client", "index.html"), join(dist, "index.html"));
     continue;
   }
   if (existsSync(src)) cpSync(src, join(dist, f));
+}
+
+// Founder photo: the GitHub snapshot push only carries UTF-8 text, so the
+// photo ships as a base64 text file (client/src/founder-photo.b64) and is
+// decoded to a real image here at build time. That keeps <img
+// src="/founder.jpg"> a plain URL any crawler can see, instead of a data URI
+// baked into the JS bundle.
+const photoB64 = join(root, "client", "src", "founder-photo.b64");
+if (existsSync(photoB64)) {
+  writeFileSync(join(dist, "founder.jpg"), Buffer.from(readFileSync(photoB64, "utf-8").trim(), "base64"));
 }
 
 // Point the shell at the hashed bundle files.
